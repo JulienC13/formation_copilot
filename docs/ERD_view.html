@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoTrack - ERD</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --panel: #ffffff;
+      --text: #1d2433;
+      --muted: #5d6b82;
+      --border: #dfe6f1;
+      --accent: #1f7a8c;
+      --accent-soft: #dff5f8;
+      --shadow: 0 10px 25px rgba(31, 38, 53, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(180deg, #edf3fb 0%, var(--bg) 100%);
+      color: var(--text);
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 32px auto;
+      padding: 24px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .title-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 18px 22px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 3vw, 2.3rem);
+      color: var(--text);
+    }
+
+    .subtitle {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+
+    .mermaid {
+      min-height: 720px;
+      overflow: auto;
+      background: linear-gradient(180deg, #ffffff 0%, #f9fbff 100%);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      border: 1px solid #cfeaf0;
+      border-radius: 999px;
+      padding: 6px 10px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="title-box">
+        <h1>EcoTrack - Modèle relationnel</h1>
+        <div class="subtitle">ERD / Entity Relationship Diagram</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="mermaid">
+        erDiagram
+            COMPANY ||--o{ EMPLOYEE : employs
+            COMPANY ||--o{ ASSET : owns
+            ASSET_TYPE ||--o{ ASSET : classifies
+            EMPLOYEE ||--o{ ASSET_ASSIGNMENT : receives
+            ASSET ||--o{ ASSET_ASSIGNMENT : assigned_to
+            ASSET ||--o{ ENERGY_CONSUMPTION_DAILY : records
+
+            COMPANY {
+                int company_id PK
+                nvarchar company_name
+                nvarchar legal_name
+                nvarchar company_code UK
+                char country_code
+                datetime2 created_at
+                bit is_active
+            }
+
+            EMPLOYEE {
+                bigint employee_id PK
+                int company_id FK
+                nvarchar employee_number
+                nvarchar first_name
+                nvarchar last_name
+                nvarchar email
+                date hire_date
+                date termination_date
+                bit is_active
+                datetime2 created_at
+            }
+
+            ASSET_TYPE {
+                tinyint asset_type_id PK
+                nvarchar asset_type_code UK
+                nvarchar asset_type_name
+            }
+
+            ASSET {
+                bigint asset_id PK
+                int company_id FK
+                tinyint asset_type_id FK
+                nvarchar manufacturer
+                nvarchar model
+                nvarchar serial_number
+                nvarchar asset_name
+                date purchase_date
+                date warranty_end_date
+                nvarchar status
+                nvarchar location
+                datetime2 created_at
+            }
+
+            ASSET_ASSIGNMENT {
+                bigint assignment_id PK
+                bigint asset_id FK
+                bigint employee_id FK
+                datetime2 assigned_from
+                datetime2 assigned_to
+                bit is_primary
+                nvarchar notes
+                datetime2 created_at
+            }
+
+            ENERGY_CONSUMPTION_DAILY {
+                bigint consumption_id PK
+                bigint asset_id FK
+                date consumption_date
+                decimal electricity_kwh
+                decimal cpu_usage_pct
+                decimal memory_usage_pct
+                decimal network_rx_gb
+                decimal network_tx_gb
+                decimal estimated_co2_kg
+                nvarchar source_system
+                datetime2 created_at
+            }
+      </div>
+
+      <div class="legend">
+        <span class="chip"><span class="dot"></span> Modèle EcoTrack MVP</span>
+        <span class="chip"><span class="dot"></span> Entreprises, employés, assets et consommation</span>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'default',
+      securityLevel: 'loose',
+      fontFamily: 'Segoe UI, Tahoma, sans-serif',
+      er: {
+        diagramPadding: 20,
+        nodeSpacing: 50,
+        rankSpacing: 60,
+        curve: 'basis'
+      }
+    });
+  </script>
+</body>
+</html>

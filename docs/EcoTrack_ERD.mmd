@@ -1,0 +1,76 @@
+erDiagram
+    COMPANY ||--o{ EMPLOYEE : employs
+    COMPANY ||--o{ ASSET : owns
+    ASSET_TYPE ||--o{ ASSET : classifies
+    EMPLOYEE ||--o{ ASSET_ASSIGNMENT : receives
+    ASSET ||--o{ ASSET_ASSIGNMENT : assigned_to
+    ASSET ||--o{ ENERGY_CONSUMPTION_DAILY : records
+
+    COMPANY {
+        int company_id PK
+        nvarchar company_name
+        nvarchar legal_name
+        nvarchar company_code UK
+        char country_code
+        datetime2 created_at
+        bit is_active
+    }
+
+    EMPLOYEE {
+        bigint employee_id PK
+        int company_id FK
+        nvarchar employee_number
+        nvarchar first_name
+        nvarchar last_name
+        nvarchar email
+        date hire_date
+        date termination_date
+        bit is_active
+        datetime2 created_at
+    }
+
+    ASSET_TYPE {
+        tinyint asset_type_id PK
+        nvarchar asset_type_code UK
+        nvarchar asset_type_name
+    }
+
+    ASSET {
+        bigint asset_id PK
+        int company_id FK
+        tinyint asset_type_id FK
+        nvarchar manufacturer
+        nvarchar model
+        nvarchar serial_number
+        nvarchar asset_name
+        date purchase_date
+        date warranty_end_date
+        nvarchar status
+        nvarchar location
+        datetime2 created_at
+    }
+
+    ASSET_ASSIGNMENT {
+        bigint assignment_id PK
+        bigint asset_id FK
+        bigint employee_id FK
+        datetime2 assigned_from
+        datetime2 assigned_to
+        bit is_primary
+        nvarchar notes
+        datetime2 created_at
+    }
+
+    ENERGY_CONSUMPTION_DAILY {
+        bigint consumption_id PK
+        bigint asset_id FK
+        date consumption_date
+        decimal electricity_kwh
+        decimal cpu_usage_pct
+        decimal memory_usage_pct
+        decimal network_rx_gb
+        decimal network_tx_gb
+        decimal estimated_co2_kg
+        nvarchar source_system
+        datetime2 created_at
+    }

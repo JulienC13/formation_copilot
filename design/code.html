@@ -1,0 +1,536 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>EcoTrack - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-fixed-dim": "#b3cdb7",
+                      "surface-bright": "#f4fafd",
+                      "outline": "#717973",
+                      "on-surface-variant": "#414844",
+                      "surface-container-high": "#e2e9ec",
+                      "on-surface": "#161d1f",
+                      "error-container": "#ffdad6",
+                      "on-secondary-fixed-variant": "#0c5136",
+                      "on-primary-fixed-variant": "#274e3d",
+                      "tertiary-fixed": "#cee9d3",
+                      "surface-tint": "#3f6653",
+                      "primary-fixed": "#c1ecd4",
+                      "surface-variant": "#dde4e6",
+                      "on-secondary-container": "#327053",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "error": "#ba1a1a",
+                      "secondary": "#2b694d",
+                      "tertiary": "#152b1c",
+                      "background": "#f4fafd",
+                      "on-background": "#161d1f",
+                      "on-secondary-fixed": "#002113",
+                      "primary-container": "#1b4332",
+                      "on-primary-fixed": "#002114",
+                      "surface-container-low": "#eef5f7",
+                      "inverse-on-surface": "#ebf2f4",
+                      "surface": "#f4fafd",
+                      "surface-container": "#e8eff1",
+                      "on-error-container": "#93000a",
+                      "on-primary-container": "#86af99",
+                      "outline-variant": "#c1c8c2",
+                      "on-error": "#ffffff",
+                      "on-tertiary-fixed": "#092012",
+                      "on-tertiary-fixed-variant": "#354c3b",
+                      "secondary-fixed-dim": "#94d4b1",
+                      "tertiary-container": "#2a4131",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "surface-dim": "#d4dbdd",
+                      "on-tertiary-container": "#93ad98",
+                      "primary-fixed-dim": "#a5d0b9",
+                      "surface-container-highest": "#dde4e6",
+                      "inverse-surface": "#2b3234",
+                      "inverse-primary": "#a5d0b9",
+                      "secondary-fixed": "#b0f1cc",
+                      "secondary-container": "#b0f1cc",
+                      "primary": "#012d1d"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px",
+                      "2xl": "1rem"
+              },
+              "spacing": {
+                      "lg": "40px",
+                      "margin-desktop": "32px",
+                      "base": "4px",
+                      "md": "24px",
+                      "sm": "16px",
+                      "xs": "8px",
+                      "margin-mobile": "16px",
+                      "gutter": "24px",
+                      "xl": "64px"
+              },
+              "fontFamily": {
+                      "label-caps": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "title-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "title-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f4fafd; color: #161d1f; overflow-x: hidden; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .ambient-shadow {
+            box-shadow: 0 10px 30px -10px rgba(1, 45, 29, 0.04);
+        }
+        .hover-card-transition {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .hover-card-transition:hover {
+            box-shadow: 0 20px 40px -15px rgba(1, 45, 29, 0.08);
+            border-color: #152b1c;
+            transform: translateY(-2px);
+        }
+        .chart-area {
+            background: linear-gradient(180deg, rgba(165, 208, 185, 0.2) 0%, rgba(244, 250, 253, 0) 100%);
+        }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden">
+<!-- Background Shader Layer -->
+<div class="fixed inset-0 z-[-1] pointer-events-none opacity-40">
+<!-- STITCH_SHADER_START:ANIMATION_3 class="absolute inset-0 w-full h-full" -->
+<div class="absolute inset-0 w-full h-full" style="display:block;">
+<canvas id="shader-canvas-ANIMATION_3" style="display:block;width:100%;height:100%" width="1280" height="1024"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('shader-canvas-ANIMATION_3');
+
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+  // This fires on initial layout and whenever the element is resized.
+  function syncSize() {
+    const w = canvas.clientWidth  || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncSize).observe(canvas);
+  }
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `precision highp float;
+varying vec2 v_texCoord;
+uniform float u_time;
+uniform vec2 u_resolution;
+
+float noise(vec2 p) {
+    return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+}
+
+void main() {
+    vec2 uv = v_texCoord;
+    
+    // Abstract branch-like patterns using noise and distance fields
+    float t = u_time * 0.2;
+    vec2 p = uv * 3.0;
+    
+    float f = 0.0;
+    f += 0.5000 * noise(p + t); p *= 2.02;
+    f += 0.2500 * noise(p - t); p *= 2.03;
+    f += 0.1250 * noise(p + t * 0.5);
+    
+    // Organic green colors from the design system
+    vec3 color1 = vec3(0.106, 0.263, 0.196); // #1b4332 (Primary)
+    vec3 color2 = vec3(0.322, 0.490, 0.404); // Sage-ish
+    vec3 color3 = vec3(0.957, 0.980, 0.992); // Surface
+    
+    vec3 finalColor = mix(color1, color2, f);
+    finalColor = mix(finalColor, color3, uv.y * 0.8); // Fade to white at top
+    
+    gl_FragColor = vec4(finalColor, 0.1); // Subtle background
+}`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+  window.addEventListener('mousemove', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+      mouse.x = nx * canvas.width;
+      mouse.y = ny * canvas.height;
+    }
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_3 -->
+</div>
+<!-- SideNavBar (from JSON) -->
+<nav class="hidden md:flex flex-col h-full py-xl px-md bg-primary text-secondary-fixed w-[280px] fixed left-0 top-0 shadow-none transition-all duration-300 ease-in-out z-50">
+<div class="flex items-center gap-sm mb-xl">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">eco</span>
+</div>
+<div>
+<h1 class="font-headline-lg text-headline-lg font-bold text-on-primary m-0 p-0 leading-tight">EcoTrack</h1>
+<p class="font-label-caps text-label-caps text-on-primary-container opacity-80 m-0 p-0">Rooted Growth</p>
+</div>
+</div>
+<ul class="flex-1 space-y-2">
+<li class="">
+<a class="flex items-center gap-sm px-4 py-3 rounded-xl border-l-4 border-secondary text-secondary-fixed font-bold bg-primary-container/20 font-body-lg text-body-lg" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                    Dashboard
+                </a>
+</li>
+<li class="">
+<a class="flex items-center gap-sm px-4 py-3 rounded-xl text-on-primary/70 hover:bg-primary-container/10 hover:text-on-primary transition-colors font-body-lg text-body-lg" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                    Reports
+                </a>
+</li>
+<li class="">
+<a class="flex items-center gap-sm px-4 py-3 rounded-xl text-on-primary/70 hover:bg-primary-container/10 hover:text-on-primary transition-colors font-body-lg text-body-lg" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                    Settings
+                </a>
+</li>
+</ul>
+<button class="w-full py-3 px-4 bg-secondary text-on-secondary rounded-xl font-label-caps text-label-caps hover:bg-secondary/90 transition-colors flex items-center justify-center gap-2 mt-auto">
+<span class="material-symbols-outlined">add</span>
+            New Report
+        </button>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col md:ml-[280px] h-full overflow-hidden relative">
+<!-- TopNavBar (from JSON) -->
+<header class="flex justify-between items-center w-full h-[72px] px-margin-desktop bg-surface/80 backdrop-blur-md shadow-sm z-40 sticky top-0">
+<div class="flex items-center gap-4 flex-1">
+<!-- Search on Left -->
+<div class="relative w-full max-w-md hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-xl focus:border-secondary focus:ring-1 focus:ring-secondary text-body-sm font-body-sm outline-none transition-colors" placeholder="Search..." type="text">
+</div>
+</div>
+<!-- Trailing Icons & Profile -->
+<div class="flex items-center gap-sm">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors rounded-full hover:bg-surface-container-low scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors rounded-full hover:bg-surface-container-low scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<div class="w-10 h-10 rounded-full border border-outline-variant overflow-hidden ml-2">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="A close up portrait of a professional woman in a bright, modern corporate setting. She is smiling subtly. The lighting is soft and flattering, highlighting the clean, modern aesthetic of the EcoTrack application. The background is a soft, out of focus white and light green office space." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPzW5UHEy2cbf9dCiKVt-svDF-SkM8pLnn3PlEScj841VccHVcwR5XOWSmvVN18RNc2bAss-8V2lAFTrgfRbj-lu5IoLkcnr3gnRp1gtE1E3i2t7SMbRkOiZVJLcdKlkZwQjNUHU9WOpuq2Rz6XzF-V11A5VzWF3paGKOKiouVy9-r0e9zyHTSGO3L6LohuEipSqMp56tt1P9gBLdRr7b7ObEKzVWreKpkDA3VIMO_2gIL-4A_HpY">
+</div>
+</div>
+</header>
+<!-- Scrollable Main Canvas -->
+<main class="flex-1 overflow-y-auto p-margin-mobile md:p-xl relative z-10 scroll-smooth">
+<div class="max-w-[1440px] mx-auto relative">
+<!-- 3D Parallax Tree Container -->
+<div class="absolute right-0 top-0 w-1/2 h-[600px] z-[-1] pointer-events-none opacity-60 mix-blend-multiply transition-transform duration-1000 ease-out parallax-element" id="tree-container" style="transform: translateY(0px) scale(1);">
+<!-- STITCH_THREEJS_START:ANIMATION_4 class="w-full h-full" -->
+<div class="w-full h-full" style="display:block;">
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<div id="threejs-container-ANIMATION_4" style="width:100%;height:100%"><canvas width="436" height="600" style="display: block; width: 436px; height: 600px;"></canvas></div>
+<script>
+(function() {
+  const container = document.getElementById('threejs-container-ANIMATION_4');
+  const devicePixelRatio = window.devicePixelRatio || 1;
+  const width = container.clientWidth || window.innerWidth;
+const height = container.clientHeight || window.innerHeight;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
+const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+renderer.setSize(width, height);
+container.appendChild(renderer.domElement);
+
+// Simple Tree model using Basic Geometries
+const treeGroup = new THREE.Group();
+
+// Trunk
+const trunkGeom = new THREE.CylinderGeometry(0.2, 0.4, 2, 8);
+const trunkMat = new THREE.MeshPhongMaterial({ color: 0x3d2b1f });
+const trunk = new THREE.Mesh(trunkGeom, trunkMat);
+treeGroup.add(trunk);
+
+// Foliage (Layers of cones/spheres)
+const leavesMat = new THREE.MeshPhongMaterial({ color: 0x2d6a4f });
+for(let i = 0; i < 3; i++) {
+    const leavesGeom = new THREE.ConeGeometry(1.2 - (i * 0.3), 1.5, 8);
+    const leaves = new THREE.Mesh(leavesGeom, leavesMat);
+    leaves.position.y = 1 + (i * 0.8);
+    treeGroup.add(leaves);
+}
+
+scene.add(treeGroup);
+
+const light = new THREE.DirectionalLight(0xffffff, 1);
+light.position.set(5, 5, 5);
+scene.add(light);
+scene.add(new THREE.AmbientLight(0x404040));
+
+camera.position.z = 5;
+camera.position.y = 1;
+
+function animate() {
+    requestAnimationFrame(animate);
+    treeGroup.rotation.y += 0.005;
+    
+    // Subtle parallax based on scroll (simulated via time or actual listener)
+    const scrollY = window.scrollY || 0;
+    treeGroup.position.y = -scrollY * 0.001;
+    
+    renderer.render(scene, camera);
+}
+
+window.addEventListener('resize', () => {
+    const w = container.clientWidth || window.innerWidth;
+    const h = container.clientHeight || window.innerHeight;
+    renderer.setSize(w, h);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+});
+
+animate();
+})();
+</script>
+</div>
+<!-- STITCH_THREEJS_END:ANIMATION_4 -->
+</div>
+<!-- Dashboard Header -->
+<div class="mb-xl max-w-2xl">
+<h2 class="font-display-lg text-display-lg text-primary mb-2">Overview</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Monitor your ecological impact and rooted growth metrics.</p>
+</div>
+<!-- KPI Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter mb-xl">
+<!-- Hero KPI Card -->
+<div class="col-span-1 md:col-span-8 bg-surface-container-lowest rounded-2xl p-lg ambient-shadow border border-transparent hover-card-transition relative overflow-hidden flex flex-col justify-between min-h-[280px] border-outline-variant/30 shadow-sm">
+<!-- Decorative Blob -->
+<div class="absolute -right-20 -top-20 w-64 h-64 bg-tertiary-fixed-dim rounded-full mix-blend-multiply filter blur-3xl opacity-30"></div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface-variant mb-4">Empreinte Totale</h3>
+<div class="flex items-baseline gap-4">
+<span class="font-display-lg text-[64px] leading-tight font-bold text-primary tracking-tighter">4,520</span>
+<span class="font-title-md text-title-md text-on-surface-variant">kgCO2</span>
+</div>
+</div>
+<div class="flex items-center gap-2 mt-auto">
+<div class="flex items-center gap-1 bg-primary-fixed/30 text-primary-container px-3 py-1 rounded-full font-label-caps text-label-caps">
+<span class="material-symbols-outlined text-[16px]">trending_down</span>
+                                -12%
+                            </div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">vs last month</span>
+</div>
+</div>
+<!-- Secondary KPIs -->
+<div class="col-span-1 md:col-span-4 flex flex-col gap-gutter">
+<div class="flex-1 bg-surface-container-lowest rounded-2xl p-md ambient-shadow border border-transparent hover-card-transition border-outline-variant/30 shadow-sm">
+<h3 class="font-body-sm text-body-sm text-on-surface-variant mb-2">Water Usage</h3>
+<div class="font-headline-lg text-headline-lg text-primary mb-2">1,204 L</div>
+<div class="w-full h-2 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 65%;"></div>
+</div>
+</div>
+<div class="flex-1 bg-surface-container-lowest rounded-2xl p-md ambient-shadow border border-transparent hover-card-transition border-outline-variant/30 shadow-sm">
+<h3 class="font-body-sm text-body-sm text-on-surface-variant mb-2">Energy Offset</h3>
+<div class="font-headline-lg text-headline-lg text-primary mb-2">84%</div>
+<div class="w-full h-2 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-tertiary rounded-full" style="width: 84%;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Data Visualization Section -->
+<div class="bg-surface-container-lowest rounded-2xl p-lg ambient-shadow border border-transparent hover-card-transition mb-xl relative overflow-hidden border-outline-variant/30 shadow-sm">
+<h3 class="font-title-md text-title-md text-primary mb-6">Carbon Emission Trends</h3>
+<!-- Mock Area Chart -->
+<div class="w-full h-64 relative flex items-end">
+<!-- Y-Axis Labels -->
+<div class="absolute left-0 top-0 h-full flex flex-col justify-between text-on-surface-variant font-label-caps text-label-caps pb-8 pr-4">
+<span class="">5k</span>
+<span class="">4k</span>
+<span class="">3k</span>
+<span class="">2k</span>
+<span class="">1k</span>
+<span class="">0</span>
+</div>
+<!-- Grid Lines -->
+<div class="absolute left-10 right-0 top-0 h-full flex flex-col justify-between pb-8 z-0">
+<div class="w-full border-t border-outline-variant/30"></div>
+<div class="w-full border-t border-outline-variant/30"></div>
+<div class="w-full border-t border-outline-variant/30"></div>
+<div class="w-full border-t border-outline-variant/30"></div>
+<div class="w-full border-t border-outline-variant/30"></div>
+<div class="w-full border-t border-outline-variant/50"></div>
+</div>
+<!-- Chart Area Placeholder (SVG representation) -->
+<div class="w-full h-[calc(100%-32px)] ml-10 relative z-10 chart-area rounded-t-xl overflow-hidden flex items-end">
+<svg class="w-full h-full text-primary-fixed-dim drop-shadow-md" preserveAspectRatio="none" viewBox="0 0 1000 200">
+<path d="M0,200 L0,150 C100,120 200,180 300,140 C400,100 500,160 600,110 C700,60 800,90 900,40 C950,15 980,20 1000,10 L1000,200 Z" fill="currentColor" opacity="0.8"></path>
+<path d="M0,150 C100,120 200,180 300,140 C400,100 500,160 600,110 C700,60 800,90 900,40 C950,15 980,20 1000,10" fill="none" stroke="#2b694d" stroke-width="3"></path>
+</svg>
+</div>
+<!-- X-Axis Labels -->
+<div class="absolute left-10 right-0 bottom-0 h-8 flex justify-between items-center text-on-surface-variant font-label-caps text-label-caps pt-2">
+<span class="">Jan</span>
+<span class="">Feb</span>
+<span class="">Mar</span>
+<span class="">Apr</span>
+<span class="">May</span>
+<span class="">Jun</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script>
+        // Simple parallax effect for the tree container based on main scroll
+        const mainScroll = document.querySelector('main');
+        const treeContainer = document.getElementById('tree-container');
+
+        if (mainScroll && treeContainer) {
+            mainScroll.addEventListener('scroll', () => {
+                const scrolled = mainScroll.scrollTop;
+                // Move the tree slightly down as user scrolls down for parallax
+                treeContainer.style.transform = `translateY(${scrolled * 0.3}px) scale(${1 + scrolled * 0.0005})`;
+            });
+        }
+    </script>
+
+
+</body></html>

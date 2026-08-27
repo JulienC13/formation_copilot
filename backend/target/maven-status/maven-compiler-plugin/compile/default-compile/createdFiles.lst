@@ -1,0 +1,6 @@
+com\ecotrack\carbon\demo\EcoTrackCarbonDemo.class
+com\ecotrack\carbon\service\CarbonCalculable.class
+com\ecotrack\carbon\model\Laptop.class
+com\ecotrack\carbon\model\Device.class
+com\ecotrack\carbon\service\CarbonAggregationService.class
+com\ecotrack\carbon\model\Server.class

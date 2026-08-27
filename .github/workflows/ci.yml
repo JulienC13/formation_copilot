@@ -1,0 +1,104 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    name: Build and Test (Java + SQL)
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        java-version: [ '17' ]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: ${{ matrix.java-version }}
+
+      - name: Cache Maven local repository
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository
+          key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
+          restore-keys: |
+            ${{ runner.os }}-maven-
+
+      - name: Cache Gradle caches
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/build.gradle*') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+
+      - name: Detect build system and run build + tests
+        shell: bash
+        run: |
+          set -e
+          if [ -f "pom.xml" ]; then
+            echo "Maven project detected. Running mvn -B package (includes tests)."
+            mvn -B -DskipTests=false package
+          elif [ -f "build.gradle" ] || [ -f "build.gradle.kts" ]; then
+            echo "Gradle project detected. Running Gradle wrapper build."
+            if [ -f "gradlew" ]; then
+              ./gradlew build
+            else
+              # try using system gradle
+              gradle build
+            fi
+          else
+            echo "No Maven or Gradle build file found. Skipping Java build."
+          fi
+
+      - name: Run additional test scripts (if present)
+        shell: bash
+        run: |
+          if [ -x ./scripts/ci/run-tests.sh ]; then
+            echo "Running repository test script"
+            ./scripts/ci/run-tests.sh
+          else
+            echo "No custom test script found at ./scripts/ci/run-tests.sh"
+          fi
+
+      - name: Collect SQL DDL and database artifacts
+        shell: bash
+        run: |
+          mkdir -p artifacts/sql
+          # collect common SQL files (DDL, migrations, dacpac not expected)
+          if [ -d "backend" ]; then
+            find backend -type f \( -name "*.sql" -o -name "*.ddl" -o -name "*.psql" \) -print -exec cp --parents {} artifacts/sql/ \;
+          fi
+          # also collect any top-level SQL files
+          find . -maxdepth 2 -type f -name "*.sql" -print -exec cp --parents {} artifacts/sql/ \; || true
+
+      - name: Upload SQL artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: sql-artifacts
+          path: artifacts/sql/**
+
+      - name: Upload build artifacts (jars, wars)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-artifacts
+          path: |
+            **/target/*.jar
+            **/build/libs/*.jar
+            **/build/libs/*.war
+            frontend/**
+
+      - name: Annotate results
+        if: failure()
+        run: echo "CI job failed; check logs for details."

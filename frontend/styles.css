@@ -1,0 +1,16 @@
+*{box-sizing:border-box}
+body{font-family:Inter,Segoe UI,Arial;background:#f4f7fb;color:#1e2733;margin:0;padding:24px}
+header{margin-bottom:18px}
+header h1{margin:0;font-size:1.6rem}
+.subtitle{color:#556080}
+.controls{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+.controls label{font-weight:600}
+.controls select, .controls button{padding:6px 8px;border-radius:6px;border:1px solid #d7e0ee}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.card{background:#fff;padding:14px;border-radius:10px;border:1px solid #e3eaf6;box-shadow:0 6px 18px rgba(20,30,60,0.06)}
+.card h2{margin:0 0 10px 0;font-size:1rem;color:#153048}
+#topEmitters{width:100%;border-collapse:collapse}
+#topEmitters th,#topEmitters td{padding:8px;border-bottom:1px solid #f0f4fb;text-align:left}
+.notes ul{margin:0;padding-left:18px}
+footer{margin-top:18px;color:#7a8797}
+@media(max-width:600px){.controls{flex-direction:column;align-items:stretch}}

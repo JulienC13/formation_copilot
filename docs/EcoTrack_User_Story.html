@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoTrack - User Story et Critères d'Acceptation</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --panel: #ffffff;
+      --primary: #1f6f8b;
+      --primary-soft: #dff3f7;
+      --text: #1e2733;
+      --muted: #5f6f84;
+      --border: #dfe7f1;
+      --success: #2e8b57;
+      --success-soft: #eaf8ef;
+      --error: #bf3a3a;
+      --error-soft: #fdeaea;
+      --shadow: 0 12px 30px rgba(24, 39, 55, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(180deg, #edf4fb 0%, var(--bg) 100%);
+      color: var(--text);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 24px;
+    }
+
+    .header {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 26px 28px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 2vw, 2.5rem);
+      color: var(--text);
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .section {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 24px 28px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin-top: 0;
+      margin-bottom: 16px;
+      color: var(--primary);
+      font-size: 1.45rem;
+    }
+
+    .story-text {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--text);
+      background: var(--primary-soft);
+      border-left: 5px solid var(--primary);
+      padding: 18px 20px;
+      border-radius: 12px;
+    }
+
+    .feature-box {
+      background: #fafcff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-top: 14px;
+    }
+
+    .gherkin {
+      background: #101828;
+      color: #edf4ff;
+      border-radius: 12px;
+      padding: 18px 20px;
+      white-space: pre-wrap;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      overflow-x: auto;
+    }
+
+    .note {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-style: italic;
+    }
+
+    .success {
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .error {
+      color: var(--error);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>EcoTrack - Gestion des équipements par employé</h1>
+      <div class="subtitle">User Story & Critères d'Acceptation</div>
+    </div>
+
+    <section class="section">
+      <h2>1. User Story</h2>
+      <div class="story-text">
+        En tant que gestionnaire IT de l'entreprise, <br>
+        je veux pouvoir ajouter un nouveau serveur au profil d'un employé, <br>
+        afin de refléter correctement les équipements assignés à cet employé et de maintenir un parc informatique maîtrisé. <br><br>
+        <span class="error">Règle métier :</span> si l'employé a déjà atteint la limite de 3 appareils actifs, l'ajout d'un nouveau serveur doit être bloqué et une erreur explicite doit être remontée.
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>2. Critères d'Acceptation (BDD / Gherkin)</h2>
+
+      <div class="feature-box">
+        <div class="gherkin">Fonctionnalité: Limite d'appareils par employé
+
+Scénario: Ajout d'un nouveau serveur quand l'employé a moins de 3 appareils
+  Étant donné que l'employé "Martin Claire" a déjà 2 appareils actifs assignés
+  Et que son profil est actuellement ouvert dans le module de gestion des équipements
+  Quand le gestionnaire tente d'ajouter un nouveau serveur au profil de l'employé
+  Alors le système valide la demande
+  Et le nouveau serveur est enregistré avec succès
+  Et le nombre total d'appareils actifs de l'employé passe à 3
+  Et un message de confirmation est affiché : "Appareil ajouté avec succès".
+
+Scénario: Blocage de l'ajout quand la limite de 3 appareils est atteinte
+  Étant donné que l'employé "Martin Claire" a déjà 3 appareils actifs assignés
+  Et que le profil de l'employé est consulté dans le module de gestion des équipements
+  Quand le gestionnaire tente d'ajouter un nouveau serveur
+  Alors le système refuse l'ajout
+  Et un message d'erreur est affiché : "Limite de 3 appareils atteinte"
+  Et aucun nouvel appareil n'est créé
+  Et le nombre total d'appareils actifs de l'employé reste inchangé.
+
+Scénario: Vérification de la règle métier sur les appareils déjà existants
+  Étant donné que l'employé "Martin Claire" a 1 laptop, 1 serveur et 1 poste de travail actifs
+  Quand le système calcule la capacité restante
+  Alors le nombre d'appareils actifs est égal à 3
+  Et le système indique que la limite est atteinte
+  Et l'ajout d'un quatrième appareil est interdit.</div>
+      </div>
+
+      <div class="note">
+        Les critères ci-dessus couvrent à la fois le cas nominal et le cas d'erreur métier attendu pour respecter la limite de 3 appareils maximum par employé.
+      </div>
+    </section>
+  </div>
+</body>
+</html>
